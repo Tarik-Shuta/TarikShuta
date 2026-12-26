@@ -54,6 +54,11 @@
   --bg: #f6c324;
   --ink: #1d1a10;
 }
+[data-world='rustdis'],
+[data-panel='rustdis'] {
+  --bg: #a63c14;
+  --ink: #ffffff;
+}
 [data-world='eclubs'],
 [data-panel='eclubs'] {
   --bg: #046a48;
@@ -180,6 +185,10 @@
     grid-template-columns: repeat(2, 1fr);
     gap: 0.75rem;
   }
+  /* Five panels in two columns: the last one fills its row. */
+  .panels li:last-child {
+    grid-column: 1 / -1;
+  }
   .panel {
     position: relative;
     display: block;
@@ -207,14 +216,17 @@
     transition: transform 300ms var(--ease-out);
   }
 
-  /* Keeps the running character in view. */
+  /* Keeps the stag in view. */
   [data-panel='openworld'] .panel-image {
-    object-position: 78% top;
+    object-position: 25% top;
   }
 
   @media (min-width: 64rem) {
     .panels {
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(5, 1fr);
+    }
+    .panels li:last-child {
+      grid-column: auto;
     }
     .panel {
       min-height: 20rem;
@@ -241,7 +253,7 @@
     scroll-behavior: smooth;
   }
 
-  /* Page load: the four panels rise one after another. */
+  /* Page load: the panels rise one after another. */
   .panels li {
     animation: panel-rise 800ms var(--ease-out) backwards;
   }
@@ -253,6 +265,9 @@
   }
   .panels li:nth-child(4) {
     animation-delay: 180ms;
+  }
+  .panels li:nth-child(5) {
+    animation-delay: 220ms;
   }
 
   /* Scroll-linked motion. Browsers without view timelines show the finished state.

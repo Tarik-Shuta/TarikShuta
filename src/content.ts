@@ -5,8 +5,11 @@ import barbershopSlots from './assets/barbershop-slots.webp'
 import eclubsHome from './assets/eclubs-home.webp'
 import eclubsPlan from './assets/eclubs-plan.webp'
 import eclubsReports from './assets/eclubs-reports.webp'
+import openworldCharacters from './assets/openworld-characters.webp'
 import openworldVideo from './assets/openworld.mp4'
 import openworldPoster from './assets/openworld.webp'
+import rustdisBenchmark from './assets/rustdis-benchmark.webp'
+import rustdisTerminal from './assets/rustdis-terminal.webp'
 import urbanmoveFleet from './assets/urbanmove-fleet.webp'
 import urbanmoveHome from './assets/urbanmove-home.webp'
 import urbanmoveProfile from './assets/urbanmove-profile.webp'
@@ -150,6 +153,44 @@ export const projects: Project[] = [
     ],
   },
   {
+    id: 'rustdis',
+    name: 'RustDis',
+    summary: 'A Redis-compatible database, written in Rust.',
+    description:
+      'RustDis keeps its data in memory and speaks the same protocol as Redis, so redis-cli and Redis client libraries can talk to it. It has 35 commands for strings, lists, hashes and sets, keys that expire, and messages between clients. I built it to learn how databases work on the inside.',
+    details: [
+      {
+        title: 'OK means saved',
+        text: 'Every change is written to a file before the client gets its reply, so the data is still there after the server crashes.',
+      },
+      {
+        title: 'Four times faster',
+        text: 'Measuring showed one file write per command. Writing once per batch took SET from 69,000 to 307,000 per second, about 85% of Valkey.',
+      },
+      {
+        title: 'Tested like a real client',
+        text: '61 tests run on every push. Some start the real server, kill it and check that nothing was lost.',
+      },
+    ],
+    stack: 'Rust, Tokio, GitHub Actions',
+    links: [{ label: 'View the code', href: 'https://github.com/Tarik-Shuta/RustDis' }],
+    lead: {
+      src: rustdisTerminal,
+      alt: 'A redis-cli session with RustDis: setting a key that expires, counting visits, using a list and a hash, and reading the count again after the server was killed and restarted.',
+      width: 2000,
+      height: 1250,
+    },
+    media: [
+      {
+        src: rustdisBenchmark,
+        alt: 'Bar charts of commands per second. SET: 69,000 before, 93,000 with replies in one batch, 307,000 with the file in one batch, Valkey 362,000. GET: 444,000, 998,000, 799,000, Valkey 571,000.',
+        width: 1600,
+        height: 1000,
+      },
+    ],
+    note: 'Measured on my laptop with 50 clients sending 16 commands at a time. RustDis uses several CPU cores, Valkey mostly one.',
+  },
+  {
     id: 'eclubs',
     name: 'EClubs',
     summary: 'One place for student clubs to plan, meet and report.',
@@ -191,17 +232,21 @@ export const projects: Project[] = [
   {
     id: 'openworld',
     name: 'Openworld',
-    summary: 'A parkour game that runs in the browser. Still in progress.',
+    summary: 'A horde survival game that runs in the browser. Still in progress.',
     description:
-      'A wooden mannequin sprints, slides, rolls and climbs through a test level. I am getting the movement right first; the world, and other players, come after that.',
+      'Pick a wanderer, a wizard or a ninja, and hold the camp while waves of monsters pour out of three gates. You can sprint, slide, climb and roll your way out of trouble. It is single player for now; playing together comes next.',
     details: [
+      {
+        title: 'Six kinds of enemies',
+        text: 'Some climb after you onto high ground, some lob fireballs, and some grab you until you break free. A well-timed dodge gets you out of most of it.',
+      },
+      {
+        title: 'One big skill each',
+        text: 'The wanderer sends a spirit stag through the crowd, the wizard drops a hammer of ice, and the ninja cuts it apart under a black sun.',
+      },
       {
         title: 'Movement that forgives',
         text: 'Jumps still count when you press a moment too early or too late, and hard landings turn into a roll.',
-      },
-      {
-        title: 'Climbing that touches the wall',
-        text: 'Hands and feet are corrected after every physics step, so they rest on the ledge and not inside it.',
       },
     ],
     stack: 'Three.js, React Three Fiber, Rapier physics, TypeScript, Blender',
@@ -209,18 +254,25 @@ export const projects: Project[] = [
     lead: {
       src: openworldPoster,
       video: openworldVideo,
-      alt: 'Gameplay: a wooden mannequin runs past coloured blocks on a green field, slides in a cloud of dust and jumps.',
+      alt: 'Gameplay: a hooded wanderer in a camp calls a glowing blue stag that charges into a group of monsters, then finishes the last one with a spear.',
       width: 1280,
       height: 720,
     },
-    media: [],
+    media: [
+      {
+        src: openworldCharacters,
+        alt: 'Character menu listing the Wanderer, the Wizard and the Ninja with their skills, beside the Wanderer standing in the camp.',
+        width: 1280,
+        height: 720,
+      },
+    ],
   },
 ]
 
 export const email = 'tariksuta4@gmail.com'
 
 export const contactLinks = [
-  { label: 'My CV (PDF)', href: `${import.meta.env.BASE_URL}Tarik_%C5%A0uta_CV_updated.pdf` },
+  { label: 'My CV (PDF)', href: `${import.meta.env.BASE_URL}Tarik_%C5%A0uta_CV.pdf` },
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/tarik-%C5%A1uta-003b7b291/' },
   { label: 'GitHub', href: 'https://github.com/Tarik-Shuta' },
 ]

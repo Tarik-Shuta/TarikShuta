@@ -8,6 +8,7 @@ const skills = [
   { area: 'Interfaces', tools: 'React, Vue, TypeScript, Tailwind CSS' },
   { area: 'Servers', tools: 'Node.js, Express, REST APIs' },
   { area: 'Data', tools: 'PostgreSQL, Prisma, TypeORM' },
+  { area: 'Systems', tools: 'Rust, Tokio' },
   { area: 'Testing', tools: 'Playwright, Vitest, React Testing Library' },
   { area: '3D', tools: 'Three.js, React Three Fiber, Blender' },
 ]
